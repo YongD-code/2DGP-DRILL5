@@ -13,9 +13,10 @@ frame = 0
 move = True
 dirX = 0
 dirY = 0
+last_move = 0
 
 def handle_events():
-    global move, dirX, dirY,x,y
+    global move, dirX, dirY,x,y,last_move
     events = get_events()
     for event in events:
         if event.type == SDL_QUIT:
@@ -23,8 +24,10 @@ def handle_events():
         elif event.type == SDL_KEYDOWN:
             if event.key == SDLK_LEFT:
                 dirX -= 1
+                last_move = 2
             elif event.key == SDLK_RIGHT:
                 dirX += 1
+                last_move = 1
             elif event.key == SDLK_UP:
                 dirY += 1
             elif event.key == SDLK_DOWN:
@@ -60,7 +63,12 @@ def main():
         elif dirX == -1:
             boy.clip_draw(frame*100,0,100,100,x,y)
         else:
-            boy.clip_draw(frame*100,300,100,100,x,y)
+            if(last_move == 1):
+                boy.clip_draw(frame*100,300,100,100,x,y)
+            elif(last_move == 2):
+                boy.clip_draw(frame*100,200,100,100,x,y)
+            elif(last_move == 0):
+                boy.clip_draw(frame*100,300,100,100,x,y)
 
         update_canvas()
         handle_events()
