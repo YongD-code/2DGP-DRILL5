@@ -11,38 +11,50 @@ x = TUK_W // 2
 y = TUK_H // 2
 frame = 0
 move = True
-
+dirX = 0
+dirY = 0
 def handle_events():
-    global move
-    global x,y
+    global move, dirX, dirY
     events = get_events()
     for event in events:
         if event.type == SDL_QUIT:
             move = False
         elif event.type == SDL_KEYDOWN:
             if event.key == SDLK_LEFT:
-                x -= 10
+                dirX -= 1
             elif event.key == SDLK_RIGHT:
-                x += 10
+                dirX += 1
             elif event.key == SDLK_UP:
-                y += 10
+                dirY += 1
             elif event.key == SDLK_DOWN:
-                y -= 10
+                dirY -= 1
             elif event.key == SDLK_ESCAPE:
                 move = False
+        elif event.type == SDL_KEYUP:
+            if event.key == SDLK_LEFT:
+                dirX += 1
+            elif event.key == SDLK_RIGHT:
+                dirX -= 1
+            elif event.key == SDLK_UP:
+                dirY -= 1
+            elif event.key == SDLK_DOWN:
+                dirY += 1
     pass
 
 
 
 def main():
     global frame
+    global x,y
     while move:
         clear_canvas()
         bg.draw(TUK_W // 2, TUK_H // 2)
-        boy.clip_draw(frame*100,100*1,100,100,x,y)
+        boy.clip_draw(frame*100,100,100,100,x,y)
         update_canvas()
         handle_events()
         frame = (frame + 1) % 8
+        x += dirX * 5
+        y += dirY * 5
         delay(0.05)
     pass
 
