@@ -13,6 +13,7 @@ frame = 0
 move = True
 dirX = 0
 dirY = 0
+
 def handle_events():
     global move, dirX, dirY
     events = get_events()
@@ -44,12 +45,16 @@ def handle_events():
 
 
 def main():
-    global frame
-    global x,y
+    global frame,x,y
     while move:
         clear_canvas()
         bg.draw(TUK_W // 2, TUK_H // 2)
-        boy.clip_draw(frame*100,100,100,100,x,y)
+        if dirX == 1:
+            boy.clip_draw(frame*100,100,100,100,x,y)
+        elif dirX == -1:
+            boy.clip_draw(frame*100,0,100,100,x,y)
+        else:
+            boy.clip_draw(frame*100,300,100,100,x,y)
         update_canvas()
         handle_events()
         frame = (frame + 1) % 8
