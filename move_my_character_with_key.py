@@ -40,6 +40,7 @@ def handle_events():
                 dirY = 0
             elif event.key == SDLK_DOWN:
                 dirY = 0
+
     if x < 35:
         x = 35
     if x > TUK_W - 35:
@@ -60,14 +61,13 @@ def main():
             boy.clip_draw(frame*100,0,100,100,x,y)
         else:
             boy.clip_draw(frame*100,300,100,100,x,y)
+
         update_canvas()
         handle_events()
         frame = (frame + 1) % 8
         x += dirX * 10
         y += dirY * 10
         delay(0.05)
-    pass
-
 
 main()
 
