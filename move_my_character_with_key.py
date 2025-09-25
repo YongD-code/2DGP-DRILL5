@@ -33,13 +33,13 @@ def handle_events():
                 move = False
         elif event.type == SDL_KEYUP:
             if event.key == SDLK_LEFT:
-                dirX += 1
+                dirX = 0
             elif event.key == SDLK_RIGHT:
-                dirX -= 1
+                dirX = 0
             elif event.key == SDLK_UP:
-                dirY -= 1
+                dirY = 0
             elif event.key == SDLK_DOWN:
-                dirY += 1
+                dirY = 0
     pass
 
 
