@@ -30,9 +30,10 @@ def main():
     while move:
         clear_canvas()
         bg.draw(TUK_W // 2, TUK_H // 2)
-        boy.draw(x,y)
+        boy.clip_draw(frame*100,300*1,100,100,x,y)
         update_canvas()
         handle_events()
+        frame = (frame + 1) % 8
         delay(0.05)
     pass
 
