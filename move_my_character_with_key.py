@@ -15,7 +15,7 @@ dirX = 0
 dirY = 0
 
 def handle_events():
-    global move, dirX, dirY
+    global move, dirX, dirY,x,y
     events = get_events()
     for event in events:
         if event.type == SDL_QUIT:
@@ -40,9 +40,14 @@ def handle_events():
                 dirY = 0
             elif event.key == SDLK_DOWN:
                 dirY = 0
-    pass
-
-
+    if x < 35:
+        x = 35
+    if x > TUK_W - 35:
+        x = TUK_W - 35
+    if y < 45:
+        y = 45
+    if y > TUK_H - 45:
+        y = TUK_H - 45
 
 def main():
     global frame,x,y
@@ -58,8 +63,8 @@ def main():
         update_canvas()
         handle_events()
         frame = (frame + 1) % 8
-        x += dirX * 5
-        y += dirY * 5
+        x += dirX * 10
+        y += dirY * 10
         delay(0.05)
     pass
 
