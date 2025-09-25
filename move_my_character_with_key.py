@@ -10,8 +10,20 @@ bg = load_image('TUK_GROUND.png')
 x = TUK_W // 2
 y = TUK_H // 2
 
+def handle_events():
+    pass
+
+
 
 def main():
+
+    while True:
+        clear_canvas()
+        bg.draw(TUK_W // 2, TUK_H // 2)
+        boy.draw(x,y)
+        update_canvas()
+        handle_events()
+        delay(0.05)
     pass
 
 
